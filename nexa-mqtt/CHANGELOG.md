@@ -1,3 +1,6 @@
+## 1.2.0
+- Updated nexa-mqtt to version [`1.2.0`](https://github.com/mgerczuk/nexa-mqtt/releases/tag/v1.2.0)
+
 ## 1.1.0
 - Updated nexa-mqtt to version [`1.1.0`](https://github.com/mgerczuk/nexa-mqtt/releases/tag/v1.1.0)
 
