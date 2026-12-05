@@ -1,8 +1,8 @@
 {
   "name": "Nexa-MQTT",
   "description": "Integrating Growatt NEXA 2000 home batteries with Home Assistant via MQTT, enabling real-time monitoring and control of your energy storage system. YOU MUST HAVE AN MQTT BROKER (e.g. Mosquitto add-on) INSTALLED AND THE MQTT INTEGRATION ENABLED FOR THIS ADD-ON TO WORK",
-  "version": "1.2.0-6",
-  "url": "https://github.com/mgerczuk/nexa-mqtt",
+  "version": "1.2.0-7",
+  "url": "https://github.com/alexseuf/nexa-mqtt",
   "slug": "nexa_mqtt",
   "init": false,
   "boot": "auto",
@@ -36,5 +36,11 @@
       "password": "str?"
     }
   },
-  "image": "ghcr.io/alexseuf/nexa-mqtt-{arch}"
+  "image": "ghcr.io/alexseuf/nexa-mqtt-{arch}",
+  "ingress": true,
+  "ingress_port": 8099,
+  "panel_title": "NEXA Dashboard",
+  "panel_icon": "mdi:view-dashboard",
+  "panel_admin": true,
+  "homeassistant_api": true
 }

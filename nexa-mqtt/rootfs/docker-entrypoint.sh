@@ -19,4 +19,5 @@ export GROWATT_PASSWORD="$(bashio::config 'growatt_password')"
 export LOG_LEVEL="$(bashio::config 'log_level')"
 export POLLING_INTERVAL="$(bashio::config 'polling_interval')"
 
-/nexa-mqtt
+python3 /dashboard-installer.py &
+exec /nexa-mqtt

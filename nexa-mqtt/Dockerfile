@@ -3,13 +3,15 @@ FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS builder
 ARG BUILD_FROM
 RUN apk add --no-cache git
 WORKDIR /src
-RUN git clone https://github.com/alexseuf/nexa-mqtt.git . && git checkout 10f663c4ed8d35b221127cd736bb35e80182f6c0
+RUN git clone https://github.com/alexseuf/nexa-mqtt.git . && git checkout 95437fa7a807cc971c7d0b98761323c4405e8868
 RUN go test ./...
 RUN case "$BUILD_FROM" in *"aarch64-base"*) export GOARCH=arm64;; *"armhf-base"*) export GOARCH=arm GOARM=6;; *"armv7-base"*) export GOARCH=arm GOARM=7;; *"amd64-base"*) export GOARCH=amd64;; *) exit 1;; esac && CGO_ENABLED=0 GOOS=linux go build -o /out/nexa-mqtt ./cmd/nexa-mqtt
 FROM $BUILD_FROM
 COPY config.json /
-RUN apk --no-cache add jq
+RUN apk --no-cache add jq python3 py3-websockets
 COPY --from=builder /out/nexa-mqtt /nexa-mqtt
 COPY rootfs/docker-entrypoint.sh /
+COPY rootfs/dashboard-installer.py /
+COPY --from=builder /src/dashboard/dashboard.json /dashboard.json
 RUN chmod a+x /nexa-mqtt /docker-entrypoint.sh
 ENTRYPOINT ["/docker-entrypoint.sh"]

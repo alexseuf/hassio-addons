@@ -1,3 +1,8 @@
+## 1.2.0-7
+
+- Prefer WiFi logger simSignal for RSSI.
+- Add ingress dashboard installer (preview).
+
 ## 1.2.0-6
 
 - Probe logger list and fix boolean response parsing.
