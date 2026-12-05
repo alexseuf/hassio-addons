@@ -25,11 +25,13 @@ jobs:
       - id: prepare
         env:
           SOURCE_SHA: ${{ github.event.client_payload.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -r .version nexa-mqtt/config.json)
           if [ "$GITHUB_EVENT_NAME" = repository_dispatch ]; then
             [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-            curl -fsSL "https://api.github.com/repos/alexseuf/nexa-mqtt/actions/workflows/smartmeter-ci.yml/runs?head_sha=$SOURCE_SHA&status=success" | jq -e --arg sha "$SOURCE_SHA" '.workflow_runs | any(.head_sha == $sha and .head_branch == "main" and .conclusion == "success")'
+            curl --fail-with-body --silent --show-error --retry 3 --retry-delay 5 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/alexseuf/nexa-mqtt/actions/workflows/smartmeter-ci.yml/runs?head_sha=$SOURCE_SHA&status=success" -o /tmp/source-ci.json || { jq -r '.message // "GitHub API request failed"' /tmp/source-ci.json 2>/dev/null || true; exit 1; }
+            jq -e --arg sha "$SOURCE_SHA" '.workflow_runs | any(.head_sha == $sha and .head_branch == "main" and .conclusion == "success")' /tmp/source-ci.json
             version="${version%-*}-$(( ${version##*-} + 1 ))"
           else
             SOURCE_SHA=$(grep -oE 'git checkout [0-9a-f]{40}' nexa-mqtt/Dockerfile | awk '{print $3}')
