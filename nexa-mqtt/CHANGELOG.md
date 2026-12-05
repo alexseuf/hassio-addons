@@ -1,3 +1,7 @@
+## 1.2.0-4
+
+- Add battery and AC diagnostic telemetry and cell voltage difference; use CI-tested source 5961a29.
+
 ## 1.2.0
 - Updated nexa-mqtt to version [`1.2.0`](https://github.com/mgerczuk/nexa-mqtt/releases/tag/v1.2.0)
 
