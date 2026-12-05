@@ -3,7 +3,7 @@ FROM $BUILD_FROM
 ARG BUILD_FROM
 COPY config.json /
 RUN apk --no-cache add jq
-RUN NEXA_MQTT_VERSION=$(jq --raw-output '.version // empty' config.json) && case "$BUILD_FROM" in \
+RUN NEXA_MQTT_VERSION=1.2.0 && case "$BUILD_FROM" in \
 *"aarch64-base"*) ARCH="arm64";; \
 *"armhf-base"*) ARCH="armv6";; \
 *"amd64-base"*) ARCH="amd64";; \
