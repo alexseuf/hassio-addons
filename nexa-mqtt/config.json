@@ -35,5 +35,6 @@
       "username": "str?",
       "password": "str?"
     }
-  }
+  },
+  "image": "ghcr.io/alexseuf/nexa-mqtt-{arch}"
 }
