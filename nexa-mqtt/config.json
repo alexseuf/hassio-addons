@@ -34,7 +34,8 @@
       "port": "int?",
       "username": "str?",
       "password": "str?"
-    }
+    },
+    "growatt_v4_token": "password?"
   },
   "image": "ghcr.io/alexseuf/nexa-mqtt-{arch}",
   "ingress": true,

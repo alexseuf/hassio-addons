@@ -13,6 +13,9 @@ else
     export MQTT_PASSWORD="$(bashio::config 'mqtt.password')"
 fi
 
+if bashio::config.has_value 'growatt_v4_token'; then
+    export GROWATT_V4_TOKEN="$(bashio::config 'growatt_v4_token')"
+fi
 export GROWATT_API_MODE="$(bashio::config 'growatt_api_mode')"
 export GROWATT_USERNAME="$(bashio::config 'growatt_username')"
 export GROWATT_PASSWORD="$(bashio::config 'growatt_password')"
