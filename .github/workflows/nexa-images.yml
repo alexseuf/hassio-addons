@@ -1,0 +1,44 @@
+name: Build NEXA add-on images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'nexa-mqtt/**'
+      - '.github/workflows/nexa-images.yml'
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+          - arch: aarch64
+            platform: linux/arm64
+          - arch: armv7
+            platform: linux/arm/v7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: version
+        run: echo "value=$(jq -r .version nexa-mqtt/config.json)" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: nexa-mqtt
+          platforms: ${{ matrix.platform }}
+          build-args: BUILD_FROM=ghcr.io/home-assistant/${{ matrix.arch }}-base:latest
+          push: true
+          tags: ghcr.io/alexseuf/nexa-mqtt-${{ matrix.arch }}:${{ steps.version.outputs.value }}
+          labels: org.opencontainers.image.source=https://github.com/alexseuf/hassio-addons
+          provenance: false
