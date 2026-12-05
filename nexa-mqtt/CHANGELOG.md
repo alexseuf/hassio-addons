@@ -1,3 +1,7 @@
+## 1.2.0-6
+
+- Probe logger list and fix boolean response parsing.
+
 ## 1.2.0-5
 
 - Experimental read-only logger RSSI telemetry.
