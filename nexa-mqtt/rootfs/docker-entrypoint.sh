@@ -1,7 +1,7 @@
 #!/usr/bin/env bashio
 export VERSION="$(jq --raw-output '.version // empty' config.json)"
 
-if (bashio::config.is_empty 'mqtt' || ! (bashio::config.has_value 'mqtt.server' || bashio::config.has_value 'mqtt.user' || bashio::config.has_value 'mqtt.password')) && bashio::var.has_value "$(bashio::services 'mqtt')"; then
+if ! bashio::config.has_value 'mqtt.host' && bashio::var.has_value "$(bashio::services 'mqtt')"; then
     export MQTT_HOST="$(bashio::services 'mqtt' 'host')"
     export MQTT_PORT="$(bashio::services 'mqtt' 'port')"
     export MQTT_USERNAME="$(bashio::services 'mqtt' 'username')"
