@@ -1,3 +1,7 @@
+## 1.2.0-8
+
+- Tested NEXA source: 5f8f63ec5602b37910f4c072b41b7c699998aecb
+
 ## 1.2.0-7
 
 - Prefer WiFi logger simSignal for RSSI.
