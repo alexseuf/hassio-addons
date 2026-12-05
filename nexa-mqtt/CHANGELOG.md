@@ -1,3 +1,7 @@
+## 1.2.0-5
+
+- Experimental read-only logger RSSI telemetry.
+
 ## 1.2.0-4
 
 - Add battery and AC diagnostic telemetry and cell voltage difference; use CI-tested source 5961a29.
