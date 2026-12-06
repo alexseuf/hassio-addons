@@ -1,5 +1,9 @@
 ## 1.2.0-27
 
+- Tested NEXA source: 5a7f20eb47949b0b42732f8f6496f9d0ed91efc0
+
+## 1.2.0-27
+
 - Tested NEXA source: f2004040c88a6608537da73b020016c9eb3ab2be
 
 ## 1.2.0-26
