@@ -3,7 +3,7 @@ FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS builder
 ARG BUILD_FROM
 RUN apk add --no-cache git
 WORKDIR /src
-RUN git clone https://github.com/alexseuf/nexa-mqtt.git . && git checkout 3180730907b56f6c3a3fa96a004f298ccd05261e
+RUN git clone https://github.com/alexseuf/nexa-mqtt.git . && git checkout c1d7c6c58d42d601478b5f2642e2e27fa554df61
 RUN go test ./...
 RUN case "$BUILD_FROM" in *"aarch64-base"*) export GOARCH=arm64;; *"armhf-base"*) export GOARCH=arm GOARM=6;; *"armv7-base"*) export GOARCH=arm GOARM=7;; *"amd64-base"*) export GOARCH=amd64;; *) exit 1;; esac && CGO_ENABLED=0 GOOS=linux go build -o /out/nexa-mqtt ./cmd/nexa-mqtt
 FROM $BUILD_FROM
